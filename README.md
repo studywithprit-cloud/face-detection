@@ -1,0 +1,28 @@
+# Face Detection with OpenCV
+
+Detect faces in a still image and save an annotated copy. The command also returns a count and bounding boxes as JSON.
+
+**Python · OpenCV 4**
+
+## How it works
+
+The Python script uses OpenCV’s bundled frontal-face cascade. It loads the source, detects regions in grayscale and draws boxes on the output image.
+
+![Sample image with the detected face marked](face-sample-marked.png)
+
+## Run locally
+
+Use Python in an isolated environment. The dependency pin keeps the project on OpenCV 4, which provides the cascade API used here.
+
+```powershell
+python -m pip install -r requirements.txt
+python detect_image.py astronaut-sample.png annotated.png
+```
+
+## What to check
+
+The supplied astronaut sample produced one bounding box during a local check. Inspect `annotated.png` and compare the rectangle with the returned coordinates.
+
+## Scope and limitations
+
+Use separate input and output paths. Detection locates a face without establishing identity. Check the sample image license before redistribution.
