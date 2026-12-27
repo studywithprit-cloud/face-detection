@@ -24,3 +24,11 @@ class ImageTests(unittest.TestCase):
             initial = out.read_bytes()
             self.assertEqual(run(out).returncode, 2)
             self.assertEqual(out.read_bytes(), initial)
+
+    def test_invalid_output_extension(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d) / "result.txt"
+            run = subprocess.run([sys.executable, "detect_image.py", "astronaut-sample.png", str(target)],
+                                 capture_output=True, text=True)
+            self.assertIn("Choose a .png", run.stderr)
+            self.assertFalse(target.exists())

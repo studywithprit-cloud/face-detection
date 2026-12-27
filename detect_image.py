@@ -26,6 +26,8 @@ def main():
         parser.error("Output already exists. Choose a new filename.")
     if args.output and args.image.resolve() == args.output.resolve():
         parser.error("Use a separate path for the annotated output.")
+    if args.output and args.output.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+        parser.error("Choose a .png, .jpg or .jpeg output.")
     image = cv2.imread(str(args.image))
     if image is None:
         parser.error("The input image could not be opened.")

@@ -30,3 +30,7 @@ Use separate input and output paths. Detection locates a face without establishi
 ## Inspect without exporting
 
 Run python detect_image.py astronaut-sample.png --count-only for JSON with a count and bounding boxes in x, y, width, height order. The command leaves no annotated copy. For image output choose a new filename. Existing files are protected. Run python -m unittest -v for the Python checks. The detector can miss faces and produce false positives.
+
+## Validate marked image output extensions
+
+Choose a new .jpg, .jpeg or .png file when saving marked results. Count-only mode writes no images.
