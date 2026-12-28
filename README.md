@@ -25,7 +25,7 @@ The supplied astronaut sample produced one bounding box during a local check. In
 
 ## Scope and limitations
 
-Use separate input and output paths. Detection locates a face without establishing identity. Check the sample image license before redistribution.
+Use separate input and output paths. Detection locates a face without establishing identity. The sample is NASA’s public-domain astronaut photograph of Eileen Collins from [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut). The marked copy adds the detected rectangle.
 
 ## Inspect without exporting
 
@@ -34,3 +34,13 @@ Run python detect_image.py astronaut-sample.png --count-only for JSON with a cou
 ## Validate marked image output extensions
 
 Choose a new .jpg, .jpeg or .png file when saving marked results. Count-only mode writes no images.
+
+## C++ image check
+
+Install the OpenCV development package and its cascade data. Run these commands from the repository root on Ubuntu with libopencv-dev and opencv-data installed.
+
+    cmake -S . -B build
+    cmake --build build
+    ./build/FaceDetection /usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml astronaut-sample.png
+
+The image check prints the number of detections. Omitting the image opens the default webcam. Press Q to quit.

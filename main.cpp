@@ -4,15 +4,24 @@
 using namespace cv;
 using namespace std;
 
-int main() {
+int main(int argc, char** argv) {
     // Load the pre-trained Haar Cascade model for face detection
     CascadeClassifier faceCascade;
-    if (!faceCascade.load("haarcascade_frontalface_default.xml")) {
+    if (!faceCascade.load(argc > 1 ? argv[1] : "haarcascade_frontalface_default.xml")) {
         cerr << "Error loading Haar Cascade file!" << endl;
         return -1;
     }
 
-    // Open the default camera (0) or use an image file
+    if (argc == 3) {
+        Mat image = imread(argv[2], IMREAD_GRAYSCALE);
+        if (image.empty()) return 2;
+        vector<Rect> faces;
+        faceCascade.detectMultiScale(image, faces, 1.1, 5, 0, Size(30, 30));
+        cout << faces.size() << endl;
+        return 0;
+    }
+    if (argc > 3) return 2;
+
     VideoCapture cap(0); // 0 for webcam, or replace with "image.jpg" for an image
     if (!cap.isOpened()) {
         cerr << "Error opening camera or image file!" << endl;
